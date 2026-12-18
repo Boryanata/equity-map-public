@@ -132,7 +132,7 @@ function renderSupplementary() {
   const mapped = [...state.extraFiltered].sort((a,b) => a.name.localeCompare(b.name));
   const mobile = state.extra.mobile;
   $('#extra-panel').hidden = !mapped.length;
-  $('#extra-summary').textContent = `${mapped.length} Connected Communities locations shown separately`;
+  $('#extra-summary').textContent = `${mapped.length} Connected Communities locations listed separately`;
   $('#extra-list').innerHTML = mapped.map(item => `<button type="button" class="supplementary-card extra-card" data-extra-id="${escapeHtml(item.id)}"><strong>${escapeHtml(item.name)}</strong><span>${escapeHtml(item.borough)} · ${escapeHtml(item.type)} · ${escapeHtml(needLabel(item.need))}</span><small>${escapeHtml(item.address)}</small></button>`).join('');
   $('#extra-list').querySelectorAll('.extra-card').forEach(button => button.addEventListener('click', () => openExtraDetail(button.dataset.extraId, true)));
   $('#unmapped-panel').hidden = !fixed.length;
@@ -206,9 +206,12 @@ function render() {
   renderSupplementary();
   renderMarkers();
   renderDistrictSummary();
-  const ccShown = state.filtered.filter(center => center.connected_communities).length + state.extraFiltered.length;
-  const statusLabel = $('#status').value === 'closed' ? 'reported temporarily closed public computer centers' : $('#status').value === 'all' ? 'public computer centers' : 'reported open public computer centers';
-  $('#coverage-summary').textContent = `${state.filtered.length} ${statusLabel} shown · ${ccShown} Connected Communities locations shown`;
+  const ccMatched = state.filtered.filter(center => center.connected_communities).length;
+  const ccSeparate = state.extraFiltered.length;
+  const statusLabel = $('#status').value === 'closed' ? 'reported temporarily closed ' : $('#status').value === 'all' ? '' : 'reported open ';
+  const centerLabel = `public computer center${state.filtered.length === 1 ? '' : 's'}`;
+  const separateLabel = ccSeparate ? ` ${ccSeparate} additional Connected Communities location${ccSeparate === 1 ? '' : 's'} match separately.` : '';
+  $('#coverage-summary').textContent = `Matching your selections: ${state.filtered.length} ${statusLabel}${centerLabel}. ${ccMatched} of these are also on the Connected Communities list.${separateLabel}`;
   if (state.neighborhoods) state.neighborhoods.setStyle(ntaStyle);
 }
 function ntaStyle(feature) {

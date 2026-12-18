@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="./vendor/leaflet.css">
   <link rel="stylesheet" href="./style.css?v=release-2026-1">
   <script src="./vendor/leaflet.js" defer></script>
-  <script src="./app.js?v=release-2026-4" defer></script>
+  <script src="./app.js?v=release-2026-5" defer></script>
 </head>
 <body>
   <header class="masthead">
@@ -51,7 +51,7 @@
         <div id="nta-active" class="nta-active" hidden><span id="nta-active-label"></span><button id="clear-nta" type="button" aria-label="Clear neighborhood filter">×</button></div>
         <div id="district-summary" class="district-summary" hidden></div>
         <div id="coverage-summary" class="coverage-summary" aria-live="polite"></div>
-        <details class="supplementary-list" id="extra-panel" open><summary><span id="extra-summary">Connected Communities locations shown separately</span></summary><p>We could not confidently pair these locations with a public computer center in the 2026 list, so they appear as separate points without service details.</p><div id="extra-list"></div></details>
+        <details class="supplementary-list" id="extra-panel" open><summary><span id="extra-summary">Connected Communities locations listed separately</span></summary><p>We could not confidently pair these locations with a public computer center in the 2026 list, so they appear as separate points without service details.</p><div id="extra-list"></div></details>
         <details class="supplementary-list" id="unmapped-panel"><summary><span id="unmapped-summary">Additional sites</span></summary><p>These Connected Communities entries lack a verified match or map point. Their addresses are listed for review; they are excluded from district tallies.</p><div id="unmapped-list"></div></details>
         <details class="supplementary-list" id="mobile-panel"><summary><span id="mobile-summary">Mobile service listings</span></summary><p>Mobile programs have no permanent map location and are not drawn as points.</p><div id="mobile-list"></div></details>
         <div class="list-heading"><div><div class="section-label">PUBLIC COMPUTER CENTERS</div><h3><span id="list-count">467</span> locations</h3></div><select id="sort" aria-label="Sort center directory"><option value="name">Name A–Z</option><option value="workstations">Most computers</option></select></div>
@@ -67,7 +67,7 @@
           <label><input type="radio" name="map-mode" value="boroughs"><span>Borough totals</span></label>
         </div>
       </div>
-      <div class="map-legend"><div class="legend-title">MAP KEY</div><div><span class="legend-dot center-dot"></span> <span id="marker-legend">Public computer center</span></div><div><span class="legend-dot funded-dot"></span> Also on the Connected Communities list</div><div><span class="legend-dot closed-dot"></span> Temporarily closed (when shown)</div><div><span class="legend-swatch need-high"></span> High-need neighborhood</div><div><span class="legend-swatch need-very-high"></span> Very high-need neighborhood</div></div>
+      <div class="map-legend"><div class="legend-title">MAP KEY</div><div><span class="legend-dot center-dot"></span> <span id="marker-legend">Public computer center</span></div><div><span class="legend-dot funded-dot"></span> Also on the Connected Communities list</div><div><span class="legend-dot closed-dot"></span> Temporarily closed center</div><div><span class="legend-swatch need-high"></span> High-need neighborhood</div><div><span class="legend-swatch need-very-high"></span> Very high-need neighborhood</div></div>
       <div class="map-note" id="map-note"><strong>2026 PCC data · reported open locations by default</strong></div>
     </section>
   </main>
